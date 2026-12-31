@@ -67,7 +67,11 @@ The game lives in `sdmc:/switch/openQ4/`:
 sdmc:/switch/openQ4/
 ├── openQ4.nro            the application
 ├── q4base/               your retail Quake 4 data (pak001.pk4 ... pak0xx.pk4 and the rest of the folder)
-└── baseoq4/              openQ4's own content packs (pak0.pk4, pak1.pk4, pak2.pk4, ...)
+└── baseoq4/
+    ├── mod.json          required manifest from the matching build
+    ├── pak0.pk4
+    ├── pak1.pk4
+    ├── pak2.pk4
     └── openQ4Config.cfg  the tested settings file from the release (recommended, see below)
 ```
 
@@ -81,7 +85,11 @@ sdmc:/switch/openQ4/
 
 1. Copy `openQ4.nro` to `sdmc:/switch/openQ4/`.
 2. Copy the `q4base` folder from your Quake 4 installation next to it.
-3. Copy the openQ4 content packs into `baseoq4/`. When upgrading to 1.2.0, replace `pak0.pk4` with the one built from the `v1.2.0` sources and keep your existing `pak1.pk4` and `pak2.pk4`. For a fresh install, see [Building from source](#building-from-source) for the other packs.
+3. Copy `mod.json` and the openQ4 packs from `build-host/baseoq4/` into `baseoq4/`.
+   For a fresh install, see [Building from source](#building-from-source).
+   When upgrading from 1.1.1 to 1.2.0, replace `mod.json` and `pak0.pk4` with the
+   files built from `v1.2.0`. Keep your existing `pak1.pk4` and `pak2.pk4`.
+   [Already have the packs but no manifest?](docs/installation.md#1-sd-card-layout)
 4. Copy `openQ4Config.cfg` from the release into `baseoq4/` (recommended).
 5. Start `hbmenu` in title takeover mode and launch **openQ4**.
 
@@ -154,7 +162,7 @@ python3 tools/switch/gen_ninja.py --host-build build-host --out build-switch
 ninja -C build-switch        # produces build-switch/openQ4.nro
 ```
 
-The host tree also builds the content packs (`build-host/baseoq4/pak*.pk4`). Release builds contain no diagnostics; `--diag` turns on the development profiler, audio tests and timing lines.
+The host build puts the required `mod.json` and content packs in `build-host/baseoq4/`. Release builds contain no diagnostics; `--diag` turns on the development profiler, audio tests and timing lines.
 
 More documentation: [installation](docs/installation.md), [performance](docs/performance.md), [troubleshooting](docs/troubleshooting.md), the [roadmap](docs/roadmap.md) and [technical notes](TECHNICAL.md).
 
@@ -193,11 +201,11 @@ openQ4 contains components under different licences. The engine is covered by th
 
 **openQ4 для Nintendo Switch** это порт движка openQ4 и одиночной игры Quake 4 на Switch (homebrew). Игровые данные в репозитории **не** лежат: нужна своя лицензионная копия Quake 4.
 
-**Установка:** скопируйте `openQ4.nro` в `sdmc:/switch/openQ4/`, рядом положите папку `q4base` из вашей копии игры и контент-паки openQ4 в `baseoq4/`. Запускайте `hbmenu` в режиме перехвата игры (удерживая **R** при запуске игры), а не через альбом.
+**Установка:** скопируйте `openQ4.nro` в `sdmc:/switch/openQ4/`, рядом положите папку `q4base` из вашей копии игры и скопируйте `mod.json` и пакеты openQ4 из `build-host/baseoq4/` в `baseoq4/`. Если не хватает только `mod.json`, см. [инструкцию для версии 1.2.0](docs/installation.md#1-sd-card-layout). Запускайте `hbmenu` в режиме перехвата игры (удерживая **R** при запуске игры), а не через альбом.
 
 **Что есть:** одиночная кампания, локальный мультиплеер с ботами, отрисовка на OpenGL ES, звук через `audren`, управление геймпадом, **гироскоп для прицеливания** (Настройки -> Game Options -> Controller), экранная клавиатура системы для ввода имён сохранений.
 
-**Новое в 1.2.0:** обновление до openQ4 0.14.1, поиск серверов по LAN и прямое подключение, более быстрые переходы в настройках, облегчённое колесо оружия и обычный прицел. При обновлении замените `openQ4.nro` файлом из релиза, а `baseoq4/pak0.pk4` соберите из исходников `v1.2.0`.
+**Новое в 1.2.0:** обновление до openQ4 0.14.1, поиск серверов по LAN и прямое подключение, более быстрые переходы в настройках, облегчённое колесо оружия и обычный прицел. При обновлении замените `openQ4.nro` файлом из релиза, а `baseoq4/mod.json` и `baseoq4/pak0.pk4` соберите из исходников `v1.2.0`.
 
 **The Awakening запускается, но пока неиграбельно на Switch.** Во вступлении есть проблемы с анимацией, а после передачи управления сильно падает FPS. Для запуска нужна своя папка `q4xbase` рядом с `q4base`.
 

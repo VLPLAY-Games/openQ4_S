@@ -10,8 +10,13 @@
 ## Common problems
 
 **The game closes right after the Homebrew Menu starts it.**
-It was launched through the Album. Start the Homebrew Menu by holding R while
-launching a game (title takeover).
+If you opened the Homebrew Menu through the Album, hold R while launching a
+game instead (title takeover). If it still closes, check `log.txt` next to the NRO.
+
+**The log says `missing mod.json` or reports an incompatible manifest.**
+Copy `build-host/baseoq4/mod.json` from the matching build to
+`sdmc:/switch/openQ4/baseoq4/mod.json`. All three content packs can be present
+and the game will still exit before the menu if this file is missing.
 
 **Errors about missing files at start.**
 `q4base/` is missing or incomplete, or `baseoq4/` has no `pak*.pk4`. Check the

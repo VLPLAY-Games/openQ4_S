@@ -10,13 +10,21 @@ data.
 sdmc:/switch/openQ4/
 ├── openQ4.nro
 ├── q4base/        your Quake 4 data
-└── baseoq4/       openQ4's content packs and openQ4Config.cfg
+└── baseoq4/       mod.json, openQ4's content packs and openQ4Config.cfg
 ```
 
 - `openQ4.nro`: from a release, or built following [BUILDING.md](../BUILDING.md).
 - `q4base/`: copy the whole `q4base` folder of your Quake 4 installation (Steam or
   GOG). The `.pk4` files are what the game needs; the folder structure must be
   kept.
+- `baseoq4/mod.json` is required. Copy it from `build-host/baseoq4/` after
+  building the same version as your NRO. The build fills in the version fields
+  in `content/baseoq4/mod.json.in`. Renaming the template alone will not work.
+  If you already have the three packs and only need the manifest for the
+  **1.2.0 release**, save a copy of the [1.2.0 template](https://github.com/VLPLAY-Games/openQ4_S/blob/v1.2.0/content/baseoq4/mod.json.in)
+  as `baseoq4/mod.json` and replace both `@OPENQ4_VERSION_BASE@` placeholders
+  with `1.2.0`. Keep the quotes. Do not edit an incompatible manifest to
+  force a different build to load.
 - `baseoq4/`: the openQ4 content packs `pak0.pk4`, `pak1.pk4` and `pak2.pk4`
   (from a release, or `build-host/baseoq4/` after building).
 - `baseoq4/openQ4Config.cfg`: **recommended.** The settings file attached to each
