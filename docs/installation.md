@@ -25,6 +25,20 @@ sdmc:/switch/openQ4/
   before the first start, or replace your own file after keeping a backup. It holds
   no personal data.
 
+### Optional check before copying
+
+From the repository root, run the following command with Python 3.8 or newer.
+Pass the local folder containing `openQ4.nro`, not the root of the SD card.
+
+```sh
+python3 tools/switch/check_install.py "/path/to/switch/openQ4"
+```
+
+The check reads the layout, manifest, NRO version and pack directories without
+changing any files. Add `--full` to read every PK4 entry and verify its CRC.
+This takes longer. The game still checks the exact build and media checksums
+on startup. Missing dialogue is a warning, not a startup failure.
+
 ## 2. Start it in title takeover mode
 
 Open the Homebrew Menu by **holding R while launching a game** from the console's
