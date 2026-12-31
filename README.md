@@ -213,4 +213,6 @@ openQ4 contains components under different licences. The engine is covered by th
 
 **Рекомендуется:** к каждому релизу приложен проверенный файл настроек `openQ4Config.cfg`. Скопируйте его в `sdmc:/switch/openQ4/baseoq4/` до первого запуска (личных данных в нём нет).
 
+**Русский язык.** [Как подготовить русский текст и озвучку из своей копии игры](docs/russian.md).
+
 **Сборка:** см. раздел [Building from source](#building-from-source) (devkitPro, meson, `tools/switch/gen_ninja.py`).
